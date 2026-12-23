@@ -607,34 +607,32 @@ function clearCart() {
   document.getElementById("cartTotal").textContent = total;
 }); 
 function orderCart() {
-  let message = "Vanakkam DEVI GHEE! My Order:\n";
-  let total = 0;
+  const selected = cartQty
+    .map((qty, i) => ({ qty, i }))
+    .filter(item => item.qty > 0);
 
-  cartQty.forEach((q,i) => {
-    if(q > 0) {
-      message += cartSizes[i]+" x "+q+"\n";
-      total += q*cartPrices[i];
-    }
-  });
-
-  if(total === 0) {
+  if (selected.length === 0) {
     alert("Please select a product.");
     return;
   }
 
- document.getElementById("order").scrollIntoView({
-  behavior: "smooth"
-});
+  if (selected.length > 1) {
+    alert("Please order one product size at a time.");
+    return;
+  }
 
-const firstIndex = cartQty.findIndex(q => q > 0);
+  const item = selected[0];
 
-if (firstIndex >= 0) {
   document.getElementById("product").value =
-    cartSizes[firstIndex] + "|" + cartPrices[firstIndex];
+    cartSizes[item.i] + "|" + cartPrices[item.i];
 
-  document.getElementById("qty").value = cartQty[firstIndex];
+  document.getElementById("qty").value = String(item.qty);
+
   updateTotal();
-}
+
+  document.getElementById("order").scrollIntoView({
+    behavior: "smooth"
+  });
 }
   
 </script>  
