@@ -97,5 +97,62 @@ function sendOrder(e){
 }
 updateTotal();
 </script>
+ <section id="track-order" style="max-width:450px;margin:30px auto;padding:22px;background:#fff8e8;border:1px solid #d6ad55;border-radius:15px;text-align:center;">
+  <h2>📦 Track Your Order</h2>
+  <p>Enter your Order ID and Mobile Number</p>
+
+  <input id="trackId" placeholder="Order ID" style="width:90%;padding:12px;margin:7px;">
+  <input id="trackPhone" placeholder="Mobile Number" style="width:90%;padding:12px;margin:7px;">
+
+  <button onclick="trackOrder()" style="padding:12px 25px;background:#9b6b18;color:white;border:0;border-radius:8px;">
+    Track Order
+  </button>
+
+  <div id="trackResult" style="margin-top:15px;"></div>
+</section>
+
+<script>
+const TRACK_URL = "https://script.google.com/macros/s/AKfycbzLgPxMr3eBtqckVQqT2wJWf4muC8W0LBASD9n6vsT5A6D0Qs84_V_7h5QyrUhRMWFzbw/exec";
+
+function trackOrder() {
+  const id = document.getElementById("trackId").value.trim();
+  const phone = document.getElementById("trackPhone").value.trim();
+  const result = document.getElementById("trackResult");
+
+  if (!id || !phone) {
+    result.innerText = "Enter Order ID and Mobile Number";
+    return;
+  }
+
+  result.innerText = "Checking order...";
+
+  window.deviTrackCallback = function(data) {
+    if (data.success) {
+      result.innerText = data.message ||
+        "Order ID: " + data.orderId +
+        "\nProduct: " + data.product +
+        "\nQuantity: " + data.quantity +
+        "\nAmount: ₹" + data.amount +
+        "\nOrder Status: " + data.status +
+        "\nPayment Status: " + data.paymentStatus;
+    } else {
+      result.innerText = data.message;
+    }
+  };
+
+  const script = document.createElement("script");
+  script.src = TRACK_URL +
+    "?action=track&orderId=" + encodeURIComponent(id) +
+    "&phone=" + encodeURIComponent(phone) +
+    "&callback=deviTrackCallback";
+
+  script.onerror = function() {
+    result.innerText = "Unable to check order. Try again.";
+  };
+
+  document.body.appendChild(script);
+}
+</script>
+</script>
 </body>
 </html>
