@@ -602,11 +602,13 @@ function orderCart() {
     return;
   }
 
-  message += "Total: Rs."+total;
-  window.open(
-    "https://wa.me/918608771584?text="+encodeURIComponent(message),
-    "_blank"
-  );
+ document.getElementById("order").scrollIntoView({
+  behavior: "smooth"
+});
+
+document.getElementById("product").value = "";
+document.getElementById("qty").value = "1";
+updateTotal();
 }
   
 </script>  
