@@ -103,7 +103,18 @@ const WHATSAPP_NUMBER = "918608771584";
 const UPI_ID = "logeshkumar3754-3@oksbi";
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbzLgPxMr3eBtqckVQqT2wJWf4muC8W0LBASD9n6vsT5A6D0Qs84_V_7h5QyrUhRMWFzbw/exec";
 function selectProduct(size,price){const s=document.getElementById('product');[...s.options].forEach((o,i)=>{if(o.value===size+'|'+price)s.selectedIndex=i});document.getElementById('order').scrollIntoView({behavior:'smooth'});updateTotal()}
-function updateTotal(){const p=document.getElementById('product').value.split('|');const q=Number(document.getElementById('qty').value);document.getElementById('total').textContent='₹'+(Number(p[1])*q)}
+function updateTotal() {
+  const product = document.getElementById("product").value;
+  const qty = Number(document.getElementById("qty").value);
+
+  if (!product) {
+    document.getElementById("total").textContent = "0";
+    return;
+  }
+
+  const price = Number(product.split("|")[1]);
+  document.getElementById("total").textContent = price * qty;
+}
 function payWithUPI(){
  const p=document.getElementById('product').value.split('|');
  const q=Number(document.getElementById('qty').value);
