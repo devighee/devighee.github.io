@@ -555,7 +555,7 @@ function closeImageZoom() {
 <script>
 const cartPrices = [150,300,600];
 const cartSizes = ["250 ml","500 ml","1 Litre"];
-const cartQty = [0,0,0];
+let cartQty = JSON.parse(localStorage.getItem("deviCart") || "[0,0,0]");
 
 function changeQty(index,change) {
   cartQty[index] = Math.max(0,cartQty[index]+change);
@@ -565,6 +565,7 @@ function changeQty(index,change) {
     sum + q*cartPrices[i],0);
 
   document.getElementById("cartTotal").textContent = total;
+  localStorage.setItem("deviCart", JSON.stringify(cartQty));
 }
 function clearCart() {
   if (!confirm("Clear all products from cart?")) return;
@@ -575,6 +576,16 @@ function clearCart() {
 
   alert("Cart cleared successfully!");
 }
+ window.addEventListener("load", function() {
+  cartQty.forEach(function(q, i) {
+    document.getElementById("qty" + i).textContent = q;
+  });
+
+  const total = cartQty.reduce((sum, q, i) =>
+    sum + q * cartPrices[i], 0);
+
+  document.getElementById("cartTotal").textContent = total;
+}); 
 function orderCart() {
   let message = "Vanakkam DEVI GHEE! My Order:\n";
   let total = 0;
