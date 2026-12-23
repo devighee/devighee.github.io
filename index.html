@@ -428,6 +428,52 @@ window.addEventListener("load", function() {
     }, 600);
   }, 700);
 });
-</script>  
+</script> 
+ <div id="imageZoom" onclick="closeImageZoom()">
+  <span class="zoom-close">&times;</span>
+  <img id="zoomedImage" src="" alt="DEVI GHEE Product">
+</div>
+
+<style>
+#imageZoom {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.9);
+  z-index: 999999;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+#imageZoom img {
+  max-width: 95%;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 15px;
+}
+
+.zoom-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: white;
+  font-size: 42px;
+  cursor: pointer;
+}
+</style>
+
+<script>
+document.querySelectorAll(".photo-visual img").forEach(function(img) {
+  img.addEventListener("click", function() {
+    document.getElementById("zoomedImage").src = img.src;
+    document.getElementById("imageZoom").style.display = "flex";
+  });
+});
+
+function closeImageZoom() {
+  document.getElementById("imageZoom").style.display = "none";
+}
+</script> 
 </body>
 </html>
