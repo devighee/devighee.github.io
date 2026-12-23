@@ -521,6 +521,7 @@ function closeImageZoom() {
 }
 </script> 
 <section class="card" id="shoppingCart">
+  <button onclick="clearCart()">🗑️ Clear All</button>
   <h2>🛒 My Shopping Cart</h2>
 
   <div class="cart-item">
@@ -587,6 +588,14 @@ function orderCart() {
     "https://wa.me/918608771584?text="+encodeURIComponent(message),
     "_blank"
   );
+}
+  function clearCart() {
+  if (!confirm("Clear all products from cart?")) return;
+
+  cartQty = [0, 0, 0];
+  updateCart();
+
+  alert("Cart cleared successfully!");
 }
 </script>  
 </body>
