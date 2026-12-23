@@ -356,5 +356,70 @@ loadApprovedReviews();
   }
 }
 </style>
+<div id="deviLoader">
+  <div class="loader-content">
+    <div class="ghee-drop">🪔</div>
+    <h2>DEVI GHEE</h2>
+    <p>Pure Traditional Goodness</p>
+    <div class="loader-line"></div>
+  </div>
+</div>
+
+<style>
+#deviLoader {
+  position: fixed;
+  inset: 0;
+  background: #fff8e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999999;
+  transition: opacity .6s ease;
+}
+
+.loader-content {
+  text-align: center;
+  color: #17452d;
+}
+
+.ghee-drop {
+  font-size: 55px;
+  animation: gheePulse 1s infinite alternate;
+}
+
+.loader-content h2 {
+  letter-spacing: 4px;
+}
+
+.loader-line {
+  width: 100px;
+  height: 4px;
+  background: #e3bd62;
+  margin: 18px auto;
+  border-radius: 10px;
+  animation: loading 1s infinite ease-in-out;
+}
+
+@keyframes gheePulse {
+  to { transform: scale(1.2); }
+}
+
+@keyframes loading {
+  0% { transform: scaleX(.2); }
+  100% { transform: scaleX(1); }
+}
+</style>
+
+<script>
+window.addEventListener("load", function() {
+  const loader = document.getElementById("deviLoader");
+  setTimeout(function() {
+    loader.style.opacity = "0";
+    setTimeout(function() {
+      loader.style.display = "none";
+    }, 600);
+  }, 700);
+});
+</script>  
 </body>
 </html>
