@@ -154,5 +154,64 @@ function trackOrder() {
 }
 </script>
 </script>
+ <section class="card" id="customerReview">
+  <h2>⭐ Customer Reviews</h2>
+  <p>உங்கள் அனுபவத்தை பகிருங்கள்!</p>
+
+  <input id="reviewName" placeholder="உங்கள் பெயர்">
+  <input id="reviewOrderId" placeholder="Order ID">
+  <input id="reviewPhone" placeholder="Mobile Number">
+
+  <select id="reviewRating">
+    <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+    <option value="4">⭐⭐⭐⭐ Very Good</option>
+    <option value="3">⭐⭐⭐ Good</option>
+    <option value="2">⭐⭐ Fair</option>
+    <option value="1">⭐ Poor</option>
+  </select>
+
+  <textarea id="reviewText" placeholder="உங்கள் Review எழுதுங்கள்"></textarea>
+
+  <button onclick="submitCustomerReview()">Submit Review</button>
+  <p id="reviewMessage"></p>
+</section>
+ <script>
+function submitCustomerReview() {
+  const name = document.getElementById("reviewName").value.trim();
+  const orderId = document.getElementById("reviewOrderId").value.trim();
+  const phone = document.getElementById("reviewPhone").value.trim();
+  const rating = document.getElementById("reviewRating").value;
+  const review = document.getElementById("reviewText").value.trim();
+  const message = document.getElementById("reviewMessage");
+
+  if (!name || !orderId || !phone || !review) {
+    message.innerText = "அனைத்து விவரங்களையும் நிரப்பவும்.";
+    return;
+  }
+
+  message.innerText = "Submitting review...";
+
+  window.deviReviewCallback = function(data) {
+    message.innerText = data.message;
+  };
+
+  const url = "https://script.google.com/macros/s/AKfycbzLgPxMr3eBtqckVQqT2wJWf4muC8W0LBASD9n6vsT5A6D0Qs84_V_7h5QyrUhRMWFzbw/exec";
+
+  const script = document.createElement("script");
+  script.src = url + "?action=review"
+    + "&name=" + encodeURIComponent(name)
+    + "&orderId=" + encodeURIComponent(orderId)
+    + "&phone=" + encodeURIComponent(phone)
+    + "&rating=" + encodeURIComponent(rating)
+    + "&review=" + encodeURIComponent(review)
+    + "&callback=deviReviewCallback";
+
+  script.onerror = function() {
+    message.innerText = "Submission failed. Please try again.";
+  };
+
+  document.body.appendChild(script);
+}
+</script>
 </body>
 </html>
