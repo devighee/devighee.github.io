@@ -626,9 +626,15 @@ function orderCart() {
   behavior: "smooth"
 });
 
-document.getElementById("product").value = "";
-document.getElementById("qty").value = "1";
-updateTotal();
+const firstIndex = cartQty.findIndex(q => q > 0);
+
+if (firstIndex >= 0) {
+  document.getElementById("product").value =
+    cartSizes[firstIndex] + "|" + cartPrices[firstIndex];
+
+  document.getElementById("qty").value = cartQty[firstIndex];
+  updateTotal();
+}
 }
   
 </script>  
