@@ -257,6 +257,7 @@ function submitCustomerReview() {
 </script>
  <section class="card" id="approvedReviews">
   <h2>⭐ Customer Reviews</h2>
+   <div id="reviewSummary"></div>
   <div id="approvedReviewsList">Loading reviews...</div>
 </section>
 
@@ -271,7 +272,13 @@ function loadApprovedReviews() {
       area.textContent = "No approved reviews yet.";
       return;
     }
+const total = rows.length;
+const average = rows.reduce((sum, r) =>
+  sum + Number(r.rating), 0) / total;
 
+document.getElementById("reviewSummary").innerHTML =
+  "<h3>⭐ " + average.toFixed(1) +
+  " / 5</h3><p>" + total + " Customer Reviews</p>";
     rows.forEach(function(r) {
       const card = document.createElement("div");
       card.className = "card";
