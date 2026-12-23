@@ -213,5 +213,56 @@ function submitCustomerReview() {
   document.body.appendChild(script);
 }
 </script>
+ <section class="card" id="approvedReviews">
+  <h2>⭐ Customer Reviews</h2>
+  <div id="approvedReviewsList">Loading reviews...</div>
+</section>
+
+<script>
+function loadApprovedReviews() {
+  const area = document.getElementById("approvedReviewsList");
+
+  window.deviApprovedCallback = function(rows) {
+    area.innerHTML = "";
+
+    if (!Array.isArray(rows) || rows.length === 0) {
+      area.textContent = "No approved reviews yet.";
+      return;
+    }
+
+    rows.forEach(function(r) {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const name = document.createElement("h3");
+      name.textContent = r.name;
+
+      const rating = document.createElement("p");
+      rating.textContent = "⭐".repeat(Number(r.rating)) + "/5";
+
+      const review = document.createElement("p");
+      review.textContent = r.review;
+
+      card.appendChild(name);
+      card.appendChild(rating);
+      card.appendChild(review);
+      area.appendChild(card);
+    });
+  };
+
+  const url = "https://script.google.com/macros/s/AKfycbzLgPxMr3eBtqckVQqT2wJWf4muC8W0LBASD9n6vsT5A6D0Qs84_V_7h5QyrUhRMWFzbw/exec";
+
+  const script = document.createElement("script");
+  script.src = url + "?action=approvedReviews&callback=deviApprovedCallback";
+
+  script.onerror = function() {
+    area.textContent = "Unable to load reviews.";
+  };
+
+  document.body.appendChild(script);
+}
+
+loadApprovedReviews();
+</script>
 </body>
 </html>
