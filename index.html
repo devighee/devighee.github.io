@@ -566,7 +566,15 @@ function changeQty(index,change) {
 
   document.getElementById("cartTotal").textContent = total;
 }
+function clearCart() {
+  if (!confirm("Clear all products from cart?")) return;
 
+  for (let i = 0; i < cartQty.length; i++) {
+    changeQty(i, -cartQty[i]);
+  }
+
+  alert("Cart cleared successfully!");
+}
 function orderCart() {
   let message = "Vanakkam DEVI GHEE! My Order:\n";
   let total = 0;
