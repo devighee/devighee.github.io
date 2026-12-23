@@ -312,45 +312,49 @@ document.getElementById("reviewSummary").innerHTML =
 }
 
 loadApprovedReviews();
-</script><a
-  href="https://wa.me/918608771584?text=Vanakkam%20DEVI%20GHEE%2C%20I%20need%20product%20details."
+</script>
+  <a
+  href="https://wa.me/918608771584?text=Vanakkam%20DEVI%20GHEE"
   class="whatsapp-float"
   target="_blank"
   rel="noopener noreferrer"
-  aria-label="Contact DEVI GHEE on WhatsApp"
+  aria-label="Chat with DEVI GHEE"
 >
-  <span>☏</span>
+  <svg viewBox="0 0 32 32" width="34" height="34" fill="white">
+    <path d="M16 3C8.9 3 3.1 8.7 3.1 15.8c0 2.5.7 4.8 1.9 6.8L3 29l6.7-1.8c1.9 1 4.1 1.5 6.3 1.5 7.1 0 12.9-5.8 12.9-12.9S23.1 3 16 3zm0 23.5c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4a10.6 10.6 0 1 1 9.1 4.9zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.4 4.8.8.3 1.4.5 1.8.6.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4z"/>
+  </svg>
 </a>
 
 <style>
 .whatsapp-float {
   position: fixed;
-  width: 60px;
-  height: 60px;
-  bottom: 22px;
-  right: 22px;
+  right: 24px;
+  bottom: 24px;
+  width: 62px;
+  height: 62px;
   background: #25D366;
-  color: white;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 5px 18px rgba(0,0,0,.25);
+  z-index: 99999;
   text-decoration: none;
-  font-size: 34px;
-  font-weight: bold;
-  box-shadow: 0 4px 14px rgba(0,0,0,.25);
-  z-index: 9999;
-  transition: transform .2s;
+  transition: transform .25s;
 }
 
 .whatsapp-float:hover {
-  transform: scale(1.1);
+  transform: scale(1.12);
 }
 
-.whatsapp-float span {
-  line-height: 1;
+@media(max-width:600px) {
+  .whatsapp-float {
+    width: 56px;
+    height: 56px;
+    right: 16px;
+    bottom: 18px;
+  }
 }
 </style>
-  
 </body>
 </html>
