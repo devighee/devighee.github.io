@@ -121,18 +121,27 @@ function sendOrder(e){
  const phone=document.getElementById('phone').value.trim();
  const address=document.getElementById('address').value.trim();
  const p=document.getElementById('product').value.split('|');
+  const cartProducts = cartQty
+  .map((qty, i) => qty > 0 ? cartSizes[i] + " x " + qty : "")
+  .filter(Boolean);
  const q=Number(document.getElementById('qty').value);
  const amount=Number(p[1])*q;
- const message=`DEVI GHEE ORDER\nName: ${name}\nPhone: ${phone}\nProduct: ${p[0]}\nQuantity: ${q}\nTotal: ₹${amount}\nAddress: ${address}`;
- const summary=`உங்கள் Order விவரங்களைச் சரிபார்க்கவும்:\n\nபெயர்: ${name}\nதொலைபேசி: ${phone}\nபொருள்: ${p[0]}\nஅளவு: ${q}\nமொத்தம்: ₹${amount}\nமுகவரி: ${address}\n\nசரியாக இருந்தால் OK அழுத்தவும். WhatsApp திறக்கும்; அங்கே Send அழுத்தினால்தான் Order அனுப்பப்படும்.`;
+ const message = `DEVI GHEE ORDER
+Name: ${name}
+Phone: ${phone}
+Products:
+${cartProducts.join("\n")}
+Total: ₹${cartQty.reduce((sum,q,i) => sum + q * cartPrices[i], 0)}
+Address: ${address}`;
+const summary = `உங்கள் Order விவரங்கள் சரிபார்க்கவும்:\n\n${message}`;
  if(!window.confirm(summary)) return;
 
  // Save the confirmed order to Google Sheets, then open WhatsApp.
  const orderData = {
   name: name,
   phone: phone,
-  product: p[0],
-  quantity: q,
+  product: cartProducts.join(", "),
+  quantity: cartQty.reduce((sum, qty) => sum + qty, 0),
   amount: amount,
   address: address
  };
