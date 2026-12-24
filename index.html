@@ -92,7 +92,9 @@ footer{background:#0d2c1e;color:#e9e3cd;text-align:center;padding:26px 15px;bord
 <section class="order-area" id="order"><div class="heading"><small>ORDER DIRECTLY</small><h2>Bring DEVI GHEE Home</h2><div class="ornament"></div></div><form class="order-box" onsubmit="sendOrder(event)"><div class="form-grid">
  <div><label for="customer">Your Name *</label><input id="customer" required placeholder="Enter your name"></div>
  <div><label for="phone">Phone Number *</label><input id="phone" required inputmode="tel" pattern="[0-9+ ]{10,15}" placeholder="Enter your phone number"></div>
- <div><label for="product">Select Product *</label><select id="product" onchange="updateTotal()"><option value="250 ml|150">250 ml — ₹150</option><option value="500 ml|300">500 ml — ₹300</option><option value="1 Litre|600">1 Litre — ₹600</option></select></div>
+ <div><label for="product">Select Product *</label><textarea id="product" readonly
+placeholder="Selected cart products"
+style="width:100%;padding:12px;min-height:65px;"></textarea></div>
  <div><label for="qty">Quantity *</label><select id="qty" onchange="updateTotal()"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>10</option></select></div>
  <div class="wide"><label for="address">Delivery Address *</label><textarea id="address" rows="3" required placeholder="Enter your full delivery address"></textarea></div>
  </div><div class="total">Total: <span id="total">₹150</span></div><button class="btn gold" id="upiPayBtn" type="button" onclick="payWithUPI()">Pay with UPI</button><button class="btn" type="submit" style="margin-top:10px">Send Order on WhatsApp</button><p class="note">Order அனுப்புவதற்கு முன் விவரங்களைச் சரிபார்க்கவும். Confirm செய்த பிறகு WhatsApp திறக்கும்; அங்கே Send அழுத்தினால்தான் Order அனுப்பப்படும். UPI payment முடிந்ததா என்பதை இந்த Website தானாக உறுதிப்படுத்தாது.</p></form></section>
@@ -104,23 +106,32 @@ const UPI_ID = "logeshkumar3754-3@oksbi";
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbzLgPxMr3eBtqckVQqT2wJWf4muC8W0LBASD9n6vsT5A6D0Qs84_V_7h5QyrUhRMWFzbw/exec";
 function selectProduct(size,price){const s=document.getElementById('product');[...s.options].forEach((o,i)=>{if(o.value===size+'|'+price)s.selectedIndex=i});document.getElementById('order').scrollIntoView({behavior:'smooth'});updateTotal()}
 function updateTotal() {
-  const product = document.getElementById("product").value;
-  const qty = Number(document.getElementById("qty").value);
+  const total = cartQty.reduce((sum, qty, i) => {
+    return sum + qty * cartPrices[i];
+  }, 0);
 
-  if (!product) {
-    document.getElementById("total").textContent = "0";
+  document.getElementById("total").textContent = "₹" + total;
+}
+function payWithUPI() {
+  const amount = cartQty.reduce(
+    (sum, qty, i) => sum + qty * cartPrices[i],
+    0
+  );
+
+  if (amount <= 0) {
+    alert("Please select products in Cart.");
     return;
   }
 
-  const price = Number(product.split("|")[1]);
-  document.getElementById("total").textContent = price * qty;
-}
-function payWithUPI(){
- const p=document.getElementById('product').value.split('|');
- const q=Number(document.getElementById('qty').value);
- const amount=Number(p[1])*q;
- const params=new URLSearchParams({pa:UPI_ID,pn:'DEVI GHEE',am:amount.toFixed(2),cu:'INR',tn:`DEVI GHEE order - ${p[0]} x ${q}`});
- window.location.href='upi://pay?'+params.toString();
+  const params = new URLSearchParams({
+    pa: UPI_ID,
+    pn: "DEVI GHEE",
+    am: amount.toFixed(2),
+    cu: "INR",
+    tn: "DEVI GHEE Cart Order"
+  });
+
+  window.location.href = "upi://pay?" + params.toString();
 }
 function sendOrder(e){
  e.preventDefault();
