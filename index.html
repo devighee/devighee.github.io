@@ -89,42 +89,37 @@ footer{background:#0d2c1e;color:#e9e3cd;text-align:center;padding:26px 15px;bord
   <h3>DEVI GHEE</h3>
   <div class="size">250 ml Pack</div>
   <div class="price">₹150</div>
- <select id="qty0" style="color:#1d2b21;background:#fff;font-size:16px;padding:10px;width:100%;">
-    <option value="1">Qty 1</option>
-    <option value="2">Qty 2</option>
-    <option value="3">Qty 3</option>
-    <option value="4">Qty 4</option>
-    <option value="5">Qty 5</option>
-  </select>
-  <button class="btn" onclick="changeQty(0, Number(document.getElementById('qty0').value))">Add to Cart</button>
+<div class="qty-control">
+  <button type="button" onclick="changeSelectQty(0,-1)">−</button>
+  <span id="qty0">0</span>
+  <button type="button" onclick="changeSelectQty(0,1)">+</button>
+</div>
+  <button class="btn" onclick="addToCart(0)">Add to Cart</button>
 </article>
 <article class="product">
   <div class="product-art"><div class="mini-jar">500 ml</div></div>
   <h3>DEVI GHEE</h3>
   <div class="size">500 ml Pack</div>
   <div class="price">₹300</div>
-  <select id="qty1">
-    <option value="1">Qty 1</option>
-    <option value="2">Qty 2</option>
-    <option value="3">Qty 3</option>
-    <option value="4">Qty 4</option>
-    <option value="5">Qty 5</option>
-  </select>
-  <button class="btn" onclick="changeQty(1, Number(document.getElementById('qty1').value))">Add to Cart</button>
+<div class="qty-control">
+  <button type="button" onclick="changeSelectQty(1,-1)">−</button>
+  <span id="qty1">0</span>
+  <button type="button" onclick="changeSelectQty(1,1)">+</button>
+</div>
+<button class="btn" onclick="addToCart(1)">Add to Cart</button> 
+ 
 </article>
 <article class="product">
   <div class="product-art"><div class="mini-jar">1 Litre</div></div>
   <h3>DEVI GHEE</h3>
   <div class="size">1 Litre Pack</div>
   <div class="price">₹600</div>
-  <select id="qty2">
-    <option value="1">Qty 1</option>
-    <option value="2">Qty 2</option>
-    <option value="3">Qty 3</option>
-    <option value="4">Qty 4</option>
-    <option value="5">Qty 5</option>
-  </select>
-  <button class="btn" onclick="changeQty(2, Number(document.getElementById('qty2').value))">Add to Cart</button>
+  <div class="qty-control">
+  <button type="button" onclick="changeSelectQty(2,-1)">−</button>
+  <span id="qty2">0</span>
+  <button type="button" onclick="changeSelectQty(2,1)">+</button>
+</div>
+<button class="btn" onclick="addToCart(2)">Add to Cart</button>
 </article>
 </div></section>
 <section class="story" id="about"><div class="story-art">🌿</div><div><div class="kicker" style="color:#e2bf70">OUR PROMISE</div><h2>Rooted in Tradition</h2><p>DEVI GHEE brings a traditional touch to your kitchen. Thank you for choosing our brand and making us part of your family’s meals and celebrations.</p><div class="benefits"><span>Traditional Taste</span><span>Golden Goodness</span><span>Made for Your Home</span></div></div></section>
@@ -632,7 +627,24 @@ function closeImageZoom() {
 const cartPrices = [150,300,600];
 const cartSizes = ["250 ml","500 ml","1 Litre"];
 let cartQty = JSON.parse(localStorage.getItem("deviCart") || "[0,0,0]");
+let selectedQty = [0, 0, 0];
 
+function changeSelectQty(index, change) {
+  selectedQty[index] = Math.max(0, selectedQty[index] + change);
+  document.getElementById("qty" + index).textContent = selectedQty[index];
+}
+
+function addToCart(index) {
+  if (selectedQty[index] === 0) {
+    alert("Please select quantity first.");
+    return;
+  }
+
+  changeQty(index, selectedQty[index]);
+  selectedQty[index] = 0;
+  document.getElementById("qty" + index).textContent = 0;
+  alert("Added to Cart!");
+}
 function changeQty(index,change) {
   cartQty[index] = Math.max(0,cartQty[index]+change);
   document.getElementById("qty"+index).textContent = cartQty[index];
