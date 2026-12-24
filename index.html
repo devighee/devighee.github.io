@@ -131,18 +131,24 @@ function sendOrder(e){
  const name=document.getElementById('customer').value.trim();
  const phone=document.getElementById('phone').value.trim();
  const address=document.getElementById('address').value.trim();
- const p=document.getElementById('product').value.split('|');
-  const cartProducts = cartQty
-  .map((qty, i) => qty > 0 ? cartSizes[i] + " x " + qty : "")
+ const cartProducts = cartQty
+  .map((qty, i) => qty > 0
+    ? cartSizes[i] + " x " + qty
+    : "")
   .filter(Boolean);
- const q=Number(document.getElementById('qty').value);
- const amount=Number(p[1])*q;
+
+const q = cartQty.reduce((sum, qty) => sum + qty, 0);
+
+const amount = cartQty.reduce(
+  (sum, qty, i) => sum + qty * cartPrices[i],
+  0
+);
  const message = `DEVI GHEE ORDER
 Name: ${name}
 Phone: ${phone}
 Products:
 ${cartProducts.join("\n")}
-Total: ₹${cartQty.reduce((sum,q,i) => sum + q * cartPrices[i], 0)}
+Total: ₹${amount}
 Address: ${address}`;
 const summary = `உங்கள் Order விவரங்கள் சரிபார்க்கவும்:\n\n${message}`;
  if(!window.confirm(summary)) return;
@@ -616,17 +622,18 @@ function orderCart() {
     return;
   }
 
-  if (selected.length > 1) {
-    alert("Please order one product size at a time.");
-    return;
-  }
+  const productDetails = selected.map(item =>
+    cartSizes[item.i] + " x " + item.qty + " = ₹" +
+    (cartPrices[item.i] * item.qty)
+  );
 
-  const item = selected[0];
+  const total = selected.reduce((sum, item) =>
+    sum + item.qty * cartPrices[item.i], 0
+  );
 
-  document.getElementById("product").value =
-    cartSizes[item.i] + "|" + cartPrices[item.i];
-
-  document.getElementById("qty").value = String(item.qty);
+  document.getElementById("product").value = productDetails.join(", ");
+  document.getElementById("qty").value =
+    String(selected.reduce((sum, item) => sum + item.qty, 0));
 
   updateTotal();
 
